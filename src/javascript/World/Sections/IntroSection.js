@@ -54,10 +54,10 @@ export default class IntroSection {
         const context = canvas.getContext('2d')
 
         context.fillStyle = 'white'
-        context.font = 'bold 200px Arial'
+        context.font = 'bold 100px Arial'
         context.textAlign = 'center'
         context.textBaseline = 'middle'
-        context.fillText('group5', 512, 256)
+        context.fillText('group5|penguin', 512, 256)
 
         const texture = new THREE.CanvasTexture(canvas)
         texture.magFilter = THREE.NearestFilter
@@ -99,6 +99,12 @@ export default class IntroSection {
                     _child.position.set(0, 0, -100)
                     _child.updateMatrix()
                 }
+            }
+            // Hide Bruno Simon text/meshes
+            if (_child.name.toLowerCase().includes('bruno') || _child.name.toLowerCase().includes('simon')) {
+                _child.visible = false
+                _child.scale.set(0, 0, 0)
+                _child.position.set(0, 0, -100)
             }
         })
     }
